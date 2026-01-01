@@ -1,0 +1,16 @@
+cargo-features = ["panic-immediate-abort"]
+
+[package]
+name = "hello_system_low_level"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libc = { version = "0.2", default-features = false }
+
+[profile.release]
+strip = true
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "immediate-abort"
